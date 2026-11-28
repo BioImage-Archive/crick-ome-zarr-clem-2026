@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "templates": {
+    "archive": "https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD4355/87faf390-a7b4-4010-b716-057a89806842/3996bf7c-c174-475d-8504-cd571ea14b2b.ome.zarr"
+  },
+  "refs": {
+    ".zattrs": "{\"multiscales\":[{\"name\":\"\",\"type\":\"Average\",\"version\":\"0.4\",\"axes\":[{\"type\":\"space\",\"name\":\"z\",\"unit\":\"micron\"},{\"type\":\"space\",\"name\":\"y\",\"unit\":\"micron\"},{\"type\":\"space\",\"name\":\"x\",\"unit\":\"micron\"}],\"datasets\":[{\"path\":\"s0\",\"coordinateTransformations\":[{\"scale\":[0.005,0.005,0.005],\"type\":\"scale\"},{\"translation\":[0.0,0.0,0.0],\"type\":\"translation\"}]},{\"path\":\"s1\",\"coordinateTransformations\":[{\"scale\":[0.01,0.01,0.01],\"type\":\"scale\"},{\"translation\":[0.0025,0.0025,0.0025],\"type\":\"translation\"}]},{\"path\":\"s2\",\"coordinateTransformations\":[{\"scale\":[0.02,0.02,0.02],\"type\":\"scale\"},{\"translation\":[0.0075,0.0075,0.0075],\"type\":\"translation\"}]},{\"path\":\"s3\",\"coordinateTransformations\":[{\"scale\":[0.04,0.04,0.04],\"type\":\"scale\"},{\"translation\":[0.0175,0.0175,0.0175],\"type\":\"translation\"}]},{\"path\":\"s4\",\"coordinateTransformations\":[{\"scale\":[0.08,0.08,0.08],\"type\":\"scale\"},{\"translation\":[0.0375,0.0375,0.0375],\"type\":\"translation\"}]},{\"path\":\"s5\",\"coordinateTransformations\":[{\"scale\":[0.16,0.16,0.16],\"type\":\"scale\"},{\"translation\":[0.0775,0.0775,0.0775],\"type\":\"translation\"}]}],\"coordinateTransformations\":[]}],\"omero\":{\"id\":1,\"name\":\"HeLa FIB-SEM\",\"version\":\"0.4\",\"channels\":[{\"active\":true,\"label\":\"FIB-SEM\",\"color\":\"FFFFFF\",\"window\":{\"min\":0,\"max\":255,\"start\":127,\"end\":239}}],\"rdefs\":{\"model\":\"greyscale\",\"defaultZ\":482,\"defaultT\":0}}}",
+    ".zgroup": [
+      "{{archive}}/.zgroup"
+    ],
+    "s0/.zarray": [
+      "{{archive}}/s0/.zarray"
+    ],
+    "s0/.zattrs": [
+      "{{archive}}/s0/.zattrs"
+    ],
+    "s1/.zarray": [
+      "{{archive}}/s1/.zarray"
+    ],
+    "s1/.zattrs": [
+      "{{archive}}/s1/.zattrs"
+    ],
+    "s2/.zarray": [
+      "{{archive}}/s2/.zarray"
+    ],
+    "s2/.zattrs": [
+      "{{archive}}/s2/.zattrs"
+    ],
+    "s3/.zarray": [
+      "{{archive}}/s3/.zarray"
+    ],
+    "s3/.zattrs": [
+      "{{archive}}/s3/.zattrs"
+    ],
+    "s4/.zarray": [
+      "{{archive}}/s4/.zarray"
+    ],
+    "s4/.zattrs": [
+      "{{archive}}/s4/.zattrs"
+    ],
+    "s5/.zarray": [
+      "{{archive}}/s5/.zarray"
+    ],
+    "s5/.zattrs": [
+      "{{archive}}/s5/.zattrs"
+    ]
+  },
+  "gen": [
+    {
+      "key": "s0/{{z}}/{{y}}/{{x}}",
+      "url": "{{archive}}/s0/{{z}}/{{y}}/{{x}}",
+      "dimensions": {
+        "z": {
+          "stop": 18
+        },
+        "y": {
+          "stop": 19
+        },
+        "x": {
+          "stop": 16
+        }
+      }
+    },
+    {
+      "key": "s1/{{z}}/{{y}}/{{x}}",
+      "url": "{{archive}}/s1/{{z}}/{{y}}/{{x}}",
+      "dimensions": {
+        "z": {
+          "stop": 9
+        },
+        "y": {
+          "stop": 10
+        },
+        "x": {
+          "stop": 8
+        }
+      }
+    },
+    {
+      "key": "s2/{{z}}/{{y}}/{{x}}",
+      "url": "{{archive}}/s2/{{z}}/{{y}}/{{x}}",
+      "dimensions": {
+        "z": {
+          "stop": 5
+        },
+        "y": {
+          "stop": 5
+        },
+        "x": {
+          "stop": 4
+        }
+      }
+    },
+    {
+      "key": "s3/{{z}}/{{y}}/{{x}}",
+      "url": "{{archive}}/s3/{{z}}/{{y}}/{{x}}",
+      "dimensions": {
+        "z": {
+          "stop": 3
+        },
+        "y": {
+          "stop": 3
+        },
+        "x": {
+          "stop": 2
+        }
+      }
+    },
+    {
+      "key": "s4/{{z}}/{{y}}/{{x}}",
+      "url": "{{archive}}/s4/{{z}}/{{y}}/{{x}}",
+      "dimensions": {
+        "z": {
+          "stop": 2
+        },
+        "y": {
+          "stop": 2
+        },
+        "x": {
+          "stop": 1
+        }
+      }
+    },
+    {
+      "key": "s5/{{z}}/{{y}}/{{x}}",
+      "url": "{{archive}}/s5/{{z}}/{{y}}/{{x}}",
+      "dimensions": {
+        "z": {
+          "stop": 1
+        },
+        "y": {
+          "stop": 1
+        },
+        "x": {
+          "stop": 1
+        }
+      }
+    }
+  ]
+}
