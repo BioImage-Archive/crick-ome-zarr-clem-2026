@@ -171,11 +171,12 @@ def main():
     # Embed the static figure so instructors can distribute the HTML as a single file.
     png = b64encode((FOLDER/"figure-8.png").read_bytes()).decode("ascii")
     (FOLDER/"index.html").write_text(f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kidney biopsy · Figure 8 comparison</title><style>body{{max-width:76rem;margin:2rem auto;padding:0 1rem;font:1rem/1.55 system-ui;color:#202930}}img{{width:100%;height:auto}}nav{{display:flex;gap:.6em 1.5em;flex-wrap:wrap}}a{{color:#125276}}</style>
-<h1>Explore the Figure 8 reconstruction</h1><img src="data:image/png;base64,{png}" alt="Registered tissue and two marked fields, each shown in fluorescence, EM and overlay.">
+<title>Kidney biopsy · Figure 8 comparison</title><style>main{{max-width:76rem;margin:auto}}img{{max-width:100%;height:auto}}</style><link rel="stylesheet" href="../../assets/course.css">
+<header><div class="masthead-inner"><strong>BioImage Archive</strong><a href="../../index.html">Course exercises</a></div></header>
+<main class="figure-page"><h1>Explore the Figure 8 reconstruction</h1><img src="data:image/png;base64,{png}" alt="Registered tissue and two marked fields, each shown in fluorescence, EM and overlay.">
 <p>Open a panel in Neuroglancer. Compare B with E at the same fluorescence settings. In D and G, toggle CD16 and Hoechst to look for the corresponding cell in EM. Layer 6 reveals the deposited blood-cell mark.</p>
 <nav>{links}</nav><p>These course-selected fields use the course G0 registration. The authors’ exact crops and cell identities are unconfirmed. Both fields use the same fluorescence contrast settings. Compare the observed CD16 intensity together with nuclear staining and cell morphology before interpreting it. The detail panels sample EM level s1 on a 36 nm display grid. Neuroglancer streams native EM when inspecting the detail views. Viewer framing varies with window size.</p>
-<p>Source images from <a href="{DEPOSIT}">BioImage Archive S-BIAD2606</a>. Panel design follows <a href="{REFERENCE}">Burrell et al., Figure 8</a>.</p></html>""")
+<p>Source images from <a href="{DEPOSIT}">BioImage Archive S-BIAD2606</a>. Panel design follows <a href="{REFERENCE}">Burrell et al., Figure 8</a>.</p></main></html>""")
     print(FOLDER/"index.html")
 
 
