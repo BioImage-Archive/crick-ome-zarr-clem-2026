@@ -1,0 +1,164 @@
+{
+  "dimensions": {
+    "x": [
+      8e-08,
+      "m"
+    ],
+    "y": [
+      8e-08,
+      "m"
+    ],
+    "z": [
+      8e-08,
+      "m"
+    ]
+  },
+  "position": [
+    185.46875,
+    218.46875,
+    30.46875
+  ],
+  "layers": [
+    {
+      "type": "image",
+      "name": "FIB-SEM",
+      "opacity": 1,
+      "blend": "default",
+      "source": {
+        "url": "zarr://https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD4355/87faf390-a7b4-4010-b716-057a89806842/3996bf7c-c174-475d-8504-cd571ea14b2b.ome.zarr/s4",
+        "transform": {
+          "inputDimensions": {
+            "d0": [
+              8e-08,
+              "m"
+            ],
+            "d1": [
+              8e-08,
+              "m"
+            ],
+            "d2": [
+              8e-08,
+              "m"
+            ]
+          },
+          "outputDimensions": {
+            "x": [
+              8e-08,
+              "m"
+            ],
+            "y": [
+              8e-08,
+              "m"
+            ],
+            "z": [
+              8e-08,
+              "m"
+            ]
+          },
+          "matrix": [
+            [
+              0.0,
+              0.0,
+              1.0,
+              -0.03125
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              -0.03125
+            ],
+            [
+              1.0,
+              0.0,
+              0.0,
+              -0.03125
+            ]
+          ]
+        }
+      },
+      "shader": "#uicontrol invlerp contrast\nvoid main() { float v = contrast(); emitGrayscale(v); }",
+      "shaderControls": {
+        "contrast": {
+          "range": [
+            127.0,
+            239.0
+          ]
+        }
+      }
+    },
+    {
+      "type": "image",
+      "name": "MitoTracker",
+      "opacity": 1,
+      "blend": "default",
+      "source": {
+        "url": "zarr://https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD4355/d763e8fe-f6bc-4ef2-b99a-b318d5f2ea7c/50a92a4a-a381-423c-8ba3-a174ef58705e.ome.zarr/s0",
+        "transform": {
+          "inputDimensions": {
+            "d0": [
+              1.3e-07,
+              "m"
+            ],
+            "d1": [
+              3.527398325741548e-08,
+              "m"
+            ],
+            "d2": [
+              3.527398325741548e-08,
+              "m"
+            ]
+          },
+          "outputDimensions": {
+            "x": [
+              8e-08,
+              "m"
+            ],
+            "y": [
+              8e-08,
+              "m"
+            ],
+            "z": [
+              8e-08,
+              "m"
+            ]
+          },
+          "matrix": [
+            [
+              0.07959375790249683,
+              0.03972270866353132,
+              0.9643409321400775,
+              -84.28179862695102
+            ],
+            [
+              0.052078470233156204,
+              0.9879742122955646,
+              -0.033845419681219596,
+              -20.429012703498316
+            ],
+            [
+              0.8583494756925921,
+              -0.003281375228115012,
+              -0.00581116626900675,
+              1.4157180757161587
+            ]
+          ]
+        }
+      },
+      "shader": "#uicontrol invlerp contrast\nvoid main() { float v = contrast(); emitRGBA(vec4(1.0, 0.0, 1.0, v)); }",
+      "shaderControls": {
+        "contrast": {
+          "range": [
+            7.0,
+            514.0
+          ]
+        }
+      }
+    }
+  ],
+  "layout": "xy",
+  "crossSectionScale": 0.8,
+  "showAxisLines": false,
+  "showDefaultAnnotations": false,
+  "title": "HeLa \u00b7 FIB-SEM and MitoTracker"
+}

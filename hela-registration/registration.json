@@ -1,0 +1,159 @@
+{
+  "train_count": 116,
+  "held_out_count": 29,
+  "held_out_mean_before_um": 7.226990249221756,
+  "held_out_mean_after_um": 0.14153585991066148,
+  "held_out_median_after_um": 0.11578692320896285,
+  "held_out_landmarks": [
+    {
+      "id": "Pt-23",
+      "error_um": 0.10146270352912116
+    },
+    {
+      "id": "Pt-62",
+      "error_um": 0.21303805143428814
+    },
+    {
+      "id": "Pt-4",
+      "error_um": 0.0497689734824503
+    },
+    {
+      "id": "Pt-133",
+      "error_um": 0.198757469642555
+    },
+    {
+      "id": "Pt-84",
+      "error_um": 0.11390297357496612
+    },
+    {
+      "id": "Pt-107",
+      "error_um": 0.18450346244569787
+    },
+    {
+      "id": "Pt-114",
+      "error_um": 0.07584378019728233
+    },
+    {
+      "id": "Pt-104",
+      "error_um": 0.0584369255847656
+    },
+    {
+      "id": "Pt-113",
+      "error_um": 0.23283968295889554
+    },
+    {
+      "id": "Pt-117",
+      "error_um": 0.21266406018545178
+    },
+    {
+      "id": "Pt-37",
+      "error_um": 0.092011731572336
+    },
+    {
+      "id": "Pt-3",
+      "error_um": 0.11578692320896285
+    },
+    {
+      "id": "Pt-5",
+      "error_um": 0.12557841345022713
+    },
+    {
+      "id": "Pt-28",
+      "error_um": 0.0642072256983822
+    },
+    {
+      "id": "Pt-136",
+      "error_um": 0.10888135319646551
+    },
+    {
+      "id": "Pt-130",
+      "error_um": 0.21187169890643823
+    },
+    {
+      "id": "Pt-101",
+      "error_um": 0.03393613599920094
+    },
+    {
+      "id": "Pt-87",
+      "error_um": 0.3019765545841542
+    },
+    {
+      "id": "Pt-27",
+      "error_um": 0.2236567351153334
+    },
+    {
+      "id": "Pt-93",
+      "error_um": 0.17634159120844195
+    },
+    {
+      "id": "Pt-126",
+      "error_um": 0.08873673204290024
+    },
+    {
+      "id": "Pt-125",
+      "error_um": 0.0446144032228261
+    },
+    {
+      "id": "Pt-0",
+      "error_um": 0.2908638519075643
+    },
+    {
+      "id": "Pt-41",
+      "error_um": 0.24955564014254975
+    },
+    {
+      "id": "Pt-132",
+      "error_um": 0.07899459991079208
+    },
+    {
+      "id": "Pt-55",
+      "error_um": 0.0940041312265617
+    },
+    {
+      "id": "Pt-72",
+      "error_um": 0.13426388744722983
+    },
+    {
+      "id": "Pt-100",
+      "error_um": 0.2029426760097813
+    },
+    {
+      "id": "Pt-96",
+      "error_um": 0.025097569523561063
+    }
+  ],
+  "moving_xyz_um_to_fixed_xyz_um": [
+    [
+      0.9643409321400775,
+      0.03972270866353132,
+      0.07959375790249681,
+      -6.7196616338648765
+    ],
+    [
+      -0.033845419681219596,
+      0.9879742122955646,
+      0.0520784702331562,
+      -1.614107954186662
+    ],
+    [
+      -0.0058111662690067505,
+      -0.003281375228115012,
+      0.8583494756925921,
+      0.16888979689904274
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "study": "S-BIAD4355",
+  "method": "3D affine least squares, linear resampling",
+  "moving": "https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD4355/d763e8fe-f6bc-4ef2-b99a-b318d5f2ea7c/50a92a4a-a381-423c-8ba3-a174ef58705e.ome.zarr/s0",
+  "fixed": "https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD4355/87faf390-a7b4-4010-b716-057a89806842/3996bf7c-c174-475d-8504-cd571ea14b2b.ome.zarr/s4",
+  "landmarks": "https://ftp.ebi.ac.uk/biostudies/fire/S-BSST/707/S-BSST707/Files/EM04468_2_8T_landmarks_4%20local.csv",
+  "landmarks_sha256": "456ac5340dece62fe231926d3c50e6c2bd8bc7c5dbc6c8c09d3991ad3c809327",
+  "seed": 42,
+  "outside_moving_image": 0
+}

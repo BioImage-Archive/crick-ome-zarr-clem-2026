@@ -1,0 +1,381 @@
+{
+  "title": "Kidney biopsy EM04654 \u00b7 slice 011 \u00b7 G0",
+  "dimensions": {
+    "x": [
+      6.5e-07,
+      "m"
+    ],
+    "y": [
+      6.5e-07,
+      "m"
+    ],
+    "z": [
+      6.5e-07,
+      "m"
+    ]
+  },
+  "position": [
+    988.5,
+    1054.6,
+    125.6
+  ],
+  "crossSectionScale": 0.6,
+  "layout": "xy",
+  "showAxisLines": false,
+  "showDefaultAnnotations": false,
+  "layers": [
+    {
+      "type": "image",
+      "name": "Resin HiTT",
+      "source": "zarr://https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD2606/8fd097dd-c538-4c89-8c95-9f00f841f7eb/5b16a311-46b7-4ba8-b192-01abac2f8ece.ome.zarr",
+      "opacity": 1,
+      "shader": "#uicontrol invlerp contrast\nvoid main() { emitGrayscale(contrast()); }",
+      "shaderControls": {
+        "contrast": {
+          "range": [
+            14000,
+            60000
+          ]
+        }
+      }
+    },
+    {
+      "type": "image",
+      "name": "G0 EM overview",
+      "visible": false,
+      "opacity": 1,
+      "source": {
+        "url": "zarr://https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD2606/7c2b532c-4542-478a-a0cb-5f13177a7004/40304158-b7ab-486d-869d-7a05b55be4c0.ome.zarr/s5",
+        "transform": {
+          "inputDimensions": {
+            "d0": [
+              1.6e-06,
+              "m"
+            ],
+            "d1": [
+              3.200768e-07,
+              "m"
+            ],
+            "d2": [
+              3.200768e-07,
+              "m"
+            ]
+          },
+          "outputDimensions": {
+            "x": [
+              6.5e-07,
+              "m"
+            ],
+            "y": [
+              6.5e-07,
+              "m"
+            ],
+            "z": [
+              6.5e-07,
+              "m"
+            ]
+          },
+          "matrix": [
+            [
+              0.006769927153703035,
+              0.8053594646645542,
+              -0.5764808312987749,
+              888.4504916897266
+            ],
+            [
+              0.03301935346368592,
+              -0.5763573597760904,
+              -0.8047992073940836,
+              1289.7671353501764
+            ],
+            [
+              0.9898705665270304,
+              0.013717674749296043,
+              0.030788553332347382,
+              38.5318856813575
+            ]
+          ]
+        }
+      },
+      "shader": "#uicontrol invlerp contrast\nvoid main() { if (toNormalized(getDataValue()) <= 0.0) discard; emitGrayscale(contrast()); }",
+      "shaderControls": {
+        "contrast": {
+          "range": [
+            45,
+            217
+          ]
+        }
+      }
+    },
+    {
+      "type": "image",
+      "name": "G0 EM 10 nm",
+      "visible": false,
+      "opacity": 1,
+      "source": {
+        "url": "zarr://https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD2606/7c2b532c-4542-478a-a0cb-5f13177a7004/40304158-b7ab-486d-869d-7a05b55be4c0.ome.zarr/s0",
+        "transform": {
+          "inputDimensions": {
+            "d0": [
+              5e-08,
+              "m"
+            ],
+            "d1": [
+              1.00024e-08,
+              "m"
+            ],
+            "d2": [
+              1.00024e-08,
+              "m"
+            ]
+          },
+          "outputDimensions": {
+            "x": [
+              6.5e-07,
+              "m"
+            ],
+            "y": [
+              6.5e-07,
+              "m"
+            ],
+            "z": [
+              6.5e-07,
+              "m"
+            ]
+          },
+          "matrix": [
+            [
+              0.006769927153703035,
+              0.8053594646645542,
+              -0.5764808312987749,
+              888.4504916897266
+            ],
+            [
+              0.03301935346368592,
+              -0.5763573597760904,
+              -0.8047992073940836,
+              1289.7671353501764
+            ],
+            [
+              0.9898705665270304,
+              0.013717674749296043,
+              0.030788553332347382,
+              38.5318856813575
+            ]
+          ]
+        }
+      },
+      "shader": "#uicontrol invlerp contrast\nvoid main() { if (toNormalized(getDataValue()) <= 0.0) discard; emitGrayscale(contrast()); }",
+      "shaderControls": {
+        "contrast": {
+          "range": [
+            45,
+            217
+          ]
+        }
+      }
+    },
+    {
+      "type": "image",
+      "name": "Hoechst nuclei",
+      "source": {
+        "url": "zarr://https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD2606/06b46f1d-e47c-4599-b3a9-fbae43f75eec/0731edb3-6e46-4e64-91fa-b09b7c08a79f.ome.zarr/s2",
+        "transform": {
+          "inputDimensions": {
+            "d0": [
+              8.319010416666681e-07,
+              "m"
+            ],
+            "d1": [
+              8.319010769791341e-07,
+              "m"
+            ],
+            "d2": [
+              8.319010769791341e-07,
+              "m"
+            ]
+          },
+          "outputDimensions": {
+            "x": [
+              6.5e-07,
+              "m"
+            ],
+            "y": [
+              6.5e-07,
+              "m"
+            ],
+            "z": [
+              6.5e-07,
+              "m"
+            ]
+          },
+          "matrix": [
+            [
+              0,
+              0,
+              1,
+              -0.15998097634214123
+            ],
+            [
+              0,
+              1,
+              0,
+              -0.15998097634214123
+            ],
+            [
+              1,
+              0,
+              0,
+              -0.15998096955128233
+            ]
+          ]
+        }
+      },
+      "opacity": 0.6,
+      "shader": "#uicontrol invlerp contrast\nvoid main() { emitRGBA(vec4(0.20, 0.65, 1.0, contrast())); }",
+      "shaderControls": {
+        "contrast": {
+          "range": [
+            650,
+            8000
+          ]
+        }
+      }
+    },
+    {
+      "type": "image",
+      "name": "CD16 AF647",
+      "source": {
+        "url": "zarr://https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD2606/7e5e9540-340a-40a2-9779-469616d04475/b9c30bba-8ecd-4d36-b08d-07ba528b02b9.ome.zarr/s2",
+        "transform": {
+          "inputDimensions": {
+            "d0": [
+              8.319010416666681e-07,
+              "m"
+            ],
+            "d1": [
+              8.319010769791341e-07,
+              "m"
+            ],
+            "d2": [
+              8.319010769791341e-07,
+              "m"
+            ]
+          },
+          "outputDimensions": {
+            "x": [
+              6.5e-07,
+              "m"
+            ],
+            "y": [
+              6.5e-07,
+              "m"
+            ],
+            "z": [
+              6.5e-07,
+              "m"
+            ]
+          },
+          "matrix": [
+            [
+              0,
+              0,
+              1,
+              -0.15998097634214123
+            ],
+            [
+              0,
+              1,
+              0,
+              -0.15998097634214123
+            ],
+            [
+              1,
+              0,
+              0,
+              -0.15998096955128233
+            ]
+          ]
+        }
+      },
+      "opacity": 0.95,
+      "shader": "#uicontrol invlerp contrast\nvoid main() { emitRGBA(vec4(1.0, 0.0, 0.30, contrast())); }",
+      "shaderControls": {
+        "contrast": {
+          "range": [
+            600,
+            4300
+          ]
+        }
+      }
+    },
+    {
+      "type": "image",
+      "name": "G0 blood-cell mask",
+      "visible": false,
+      "opacity": 0.55,
+      "source": {
+        "url": "zarr://https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD2606/fb7e5b93-b675-4303-bdda-8bb34c536e23/f342fb04-783a-4bd4-b1ad-3e22cae63c66.ome.zarr/s2",
+        "transform": {
+          "inputDimensions": {
+            "d0": [
+              2e-07,
+              "m"
+            ],
+            "d1": [
+              3.2007680242874276e-07,
+              "m"
+            ],
+            "d2": [
+              3.200768e-07,
+              "m"
+            ]
+          },
+          "outputDimensions": {
+            "x": [
+              6.5e-07,
+              "m"
+            ],
+            "y": [
+              6.5e-07,
+              "m"
+            ],
+            "z": [
+              6.5e-07,
+              "m"
+            ]
+          },
+          "matrix": [
+            [
+              0.006769927153703035,
+              0.8053594646645542,
+              -0.5764808312987749,
+              888.43816449743
+            ],
+            [
+              0.03301935346368592,
+              -0.5763573597760904,
+              -0.8047992073940836,
+              1289.8415231682397
+            ],
+            [
+              0.9898705665270304,
+              0.013717674749296043,
+              0.030788553332347382,
+              38.52948861698928
+            ]
+          ]
+        }
+      },
+      "shader": "#uicontrol invlerp coverage\nvoid main() { emitRGBA(vec4(0.1, 1.0, 0.35, coverage())); }",
+      "shaderControls": {
+        "coverage": {
+          "range": [
+            71,
+            255
+          ]
+        }
+      }
+    }
+  ]
+}
