@@ -16,7 +16,7 @@ From a clone with Python 3.11 or later, use the following commands as needed. Th
 
 | Command | Output |
 | --- | --- |
-| `uv run register_hela.py` | Registered HeLa volume, preview, landmark errors and viewer |
+| `uv run register_hela.py --output hela-rebuilt` | Registered HeLa volume, preview, landmark errors and viewer in a new directory |
 | `uv run fit_kidney_g0.py` | G0 EM-to-resin transform and local fit measurements |
 | `python3 kidney_neuroglancer.py` | Kidney overview and EM detail viewers using the saved transform |
 | `uv run kidney_figure8.py` | Teaching reconstruction with seven interactive panel links |
