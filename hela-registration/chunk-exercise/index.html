@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Read one EM plane from two chunk grids · EMBO CLEM practical</title>
+  <link rel="stylesheet" href="../../assets/course.css">
+  <style>
+    .comparison {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem; margin-block:1.5rem}
+    .comparison h2 {font-size:1.45rem; margin-bottom:.35rem}
+    canvas {display:block; width:100%; height:auto; background:#eee}
+    select,button {font:inherit; padding:.3rem .65rem}
+    output {display:block; font-weight:600; margin-top:.25rem}
+    .chunk-demo {max-width:62rem; padding-block:1.8rem}
+    .chunk-demo h1 {font-size:clamp(2rem,4vw,3rem)}
+    .chunk-demo p {max-width:78ch}
+    @media(max-width:40rem){.comparison{grid-template-columns:1fr; gap:1.25rem}}
+  </style>
+  <script defer src="compare.js"></script>
+</head>
+<body>
+<header><div class="masthead-inner"><strong>BioImage Archive</strong><a href="../../index.html#chunks">Course exercises</a></div></header>
+<main class="chunk-demo">
+  <span class="time">HeLa FIB-SEM · 5 minutes · Work in pairs</span>
+  <h1>Read one EM plane from two chunk grids</h1>
+  <p>These two OME-Zarr stores contain the same 512 × 512 field at Z 482. Each full-resolution pixel is 5 nm across. The yellow box marks the pixels you want. The blue tint shows the parts of the chunks you must decode that lie within this field.</p>
+  <ol>
+    <li>Start with the 64 × 64 crop. Each store needs one chunk. Use the chunk depths to explain the difference in decoded bytes.</li>
+    <li>Predict what happens if you move the crop down by 32 pixels, then try it. Which grid boundary did you cross?</li>
+    <li>Switch to the full 512 × 512 field. Which layout touches fewer objects? Which decodes fewer bytes?</li>
+  </ol>
+  <label for="crop"><strong>Requested pixels at Z 482</strong></label>
+  <select id="crop">
+    <option value="aligned">64 × 64 crop</option>
+    <option value="shifted">64 × 64 crop, shifted down 32 px</option>
+    <option value="wide">512 × 512 field</option>
+  </select>
+  <div class="comparison" aria-live="polite">
+    <figure>
+      <h2>S-BIAD4355</h2>
+      <p>56 × 378 × 378 voxels per chunk · gzip</p>
+      <canvas id="bia-image" width="512" height="512" aria-label="EM field with the S-BIAD4355 chunk grid"></canvas>
+      <figcaption><output id="bia-count"></output><a href="https://livingobjects.ebi.ac.uk/bioimaging-integrator-data/S-BIAD4355/87faf390-a7b4-4010-b716-057a89806842/3996bf7c-c174-475d-8504-cd571ea14b2b.ome.zarr/s0/.zarray">Inspect level s0 metadata</a></figcaption>
+    </figure>
+    <figure>
+      <h2>EMPIAR-10819-IM1</h2>
+      <p>64 × 64 × 64 voxels per chunk · Blosc/LZ4</p>
+      <canvas id="empiar-image" width="512" height="512" aria-label="EM field with the EMPIAR-10819-IM1 chunk grid"></canvas>
+      <figcaption><output id="empiar-count"></output><a href="https://bioimaging-01-pub.livingobjects.ebi.ac.uk/phase1test/EMPIAR-10819-IM1.zarr/0/.zarray">Inspect level 0 metadata</a> · <a href="https://biongff.github.io/vizarr/?source=https://bioimaging-01-pub.livingobjects.ebi.ac.uk/phase1test/EMPIAR-10819-IM1.zarr">Open this version in Vizarr</a></figcaption>
+    </figure>
+  </div>
+  <p>Counts assume an empty cache and one full-resolution XY read. Chunk shapes are in Z, Y, X order. Each voxel is one byte. The alternate store also has singleton time and channel axes. The field starts at X 2560, Y 3072.</p>
+  <details><summary>How large are the compressed objects for the first crop?</summary>
+    <p>The stores use different compression codecs. Check the sizes of the two objects covering the unshifted 64 × 64 crop. This reads their HTTP headers only.</p>
+    <button type="button" id="check">Check stored sizes</button><output id="sizes" aria-live="polite"></output>
+  </details>
+  <noscript><p>Enable JavaScript to compare the grids and check object sizes. The metadata and viewer links above also work independently.</p></noscript>
+</main></body></html>
