@@ -1,0 +1,148 @@
+{
+  "title": "EMPIAR-10819-IM1 \u00b7 HeLa FIB-SEM chunk comparison",
+  "dimensions": {
+    "x": [
+      5e-09,
+      "m"
+    ],
+    "y": [
+      5e-09,
+      "m"
+    ],
+    "z": [
+      5e-09,
+      "m"
+    ],
+    "t": [
+      1,
+      ""
+    ],
+    "c": [
+      1,
+      ""
+    ]
+  },
+  "displayDimensions": [
+    "x",
+    "y",
+    "z"
+  ],
+  "position": [
+    2816,
+    3328,
+    482.5,
+    0.5,
+    0.5
+  ],
+  "layout": "xy",
+  "crossSectionScale": 0.8,
+  "showAxisLines": false,
+  "showDefaultAnnotations": false,
+  "layers": [
+    {
+      "name": "EMPIAR-10819-IM1",
+      "type": "image",
+      "opacity": 1,
+      "source": {
+        "url": "zarr://https://bioimaging-01-pub.livingobjects.ebi.ac.uk/phase1test/EMPIAR-10819-IM1.zarr/0",
+        "transform": {
+          "inputDimensions": {
+            "d0": [
+              1,
+              ""
+            ],
+            "d1": [
+              1,
+              ""
+            ],
+            "d2": [
+              5e-09,
+              "m"
+            ],
+            "d3": [
+              5e-09,
+              "m"
+            ],
+            "d4": [
+              5e-09,
+              "m"
+            ]
+          },
+          "outputDimensions": {
+            "x": [
+              5e-09,
+              "m"
+            ],
+            "y": [
+              5e-09,
+              "m"
+            ],
+            "z": [
+              5e-09,
+              "m"
+            ],
+            "t": [
+              1,
+              ""
+            ],
+            "c": [
+              1,
+              ""
+            ]
+          },
+          "matrix": [
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "shader": "#uicontrol invlerp contrast\nvoid main() { emitGrayscale(contrast()); }",
+      "shaderControls": {
+        "contrast": {
+          "range": [
+            127,
+            239
+          ]
+        }
+      }
+    }
+  ]
+}

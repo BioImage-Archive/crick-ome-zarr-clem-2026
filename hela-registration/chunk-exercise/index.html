@@ -50,6 +50,13 @@
     </figure>
   </div>
   <p>Counts assume an empty cache and one full-resolution XY read. Chunk shapes are in Z, Y, X order. Each voxel is one byte. The alternate store also has singleton time and channel axes. The field starts at X 2560, Y 3072.</p>
+  <h2>Which view feels smoother?</h2>
+  <p>Open both full-resolution Neuroglancer views in separate tabs. They start at the centre of the field above, on Z 482, at the same zoom and contrast (127–239).</p>
+  <ul>
+    <li><a href="s-biad4355/neuroglancer.html" target="_blank" rel="noopener">Open S-BIAD4355 in Neuroglancer</a> · 56 × 378 × 378 chunks</li>
+    <li><a href="empiar-10819/neuroglancer.html" target="_blank" rel="noopener">Open EMPIAR-10819-IM1 in Neuroglancer</a> · 64 × 64 × 64 chunks</li>
+  </ul>
+  <p>Pan one screen to the right in each tab. Watch how the new area fills in, then scroll through Z and retrace your path. Which view keeps up better on the first pass? Does the difference persist when you revisit the same pixels?</p>
   <details><summary>How large are the compressed objects for the first crop?</summary>
     <p>The stores use different compression codecs. Check the sizes of the two objects covering the unshifted 64 × 64 crop. This reads their HTTP headers only.</p>
     <button type="button" id="check">Check stored sizes</button><output id="sizes" aria-live="polite"></output>
