@@ -14,8 +14,8 @@
     ]
   },
   "position": [
-    185.46875,
-    218.46875,
+    173.7998046875,
+    209.98983764648438,
     30.46875
   ],
   "layers": [
@@ -81,11 +81,12 @@
       "shaderControls": {
         "contrast": {
           "range": [
-            127.0,
-            239.0
+            127,
+            239
           ]
         }
-      }
+      },
+      "tab": "source"
     },
     {
       "type": "image",
@@ -149,15 +150,24 @@
       "shaderControls": {
         "contrast": {
           "range": [
-            7.0,
-            514.0
+            4,
+            427
+          ],
+          "window": [
+            0,
+            534
           ]
         }
-      }
+      },
+      "tab": "rendering"
     }
   ],
+  "selectedLayer": {
+    "layer": "MitoTracker"
+  },
   "layout": "xy",
-  "crossSectionScale": 0.8,
+  "crossSectionScale": 0.6783149632703321,
+  "projectionScale": 512,
   "showAxisLines": false,
   "showDefaultAnnotations": false,
   "title": "HeLa \u00b7 FIB-SEM and MitoTracker"

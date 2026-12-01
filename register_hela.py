@@ -138,7 +138,7 @@ def save_images(folder, em, warped, transforms, report):
     panel.save(folder / "overlay.png")
 
 
-def save_neuroglancer_view(folder, report, lm_grid, em_grid, em_shape):
+def save_neuroglancer_view(folder, report, lm_grid, em_grid):
     """Link the public source arrays using the same physical-space registration."""
     # One display unit is one EM voxel. The source arrays are ZYX, the view is XYZ.
     spacing = np.linalg.norm(em_grid[:3, :3], axis=0)[::-1]
@@ -150,14 +150,13 @@ def save_neuroglancer_view(folder, report, lm_grid, em_grid, em_shape):
     centre[:3, 3] = -0.5
     lm_to_em = np.array(report["moving_xyz_um_to_fixed_xyz_um"])
     sources = [
-        ("FIB-SEM", report["fixed"], em_grid, np.eye(4), "emitGrayscale(v);"),
+        ("FIB-SEM", report["fixed"], em_grid, np.eye(4), "emitGrayscale(v);",
+         {"range": [127, 239]}, "source"),
         ("MitoTracker", report["moving"], lm_grid, lm_to_em,
-         "emitRGBA(vec4(1.0, 0.0, 1.0, v));"),
+         "emitRGBA(vec4(1.0, 0.0, 1.0, v));", {"range": [4, 427], "window": [0, 534]}, "rendering"),
     ]
-    viewer_channels = json.loads((folder / "hela.ome.zarr" / ".zattrs").read_text())["omero"]["channels"]
     layers = []
-    for (name, url, grid, registration, emit), channel in zip(sources, viewer_channels):
-        window = channel["window"]
+    for name, url, grid, registration, emit, contrast, tab in sources:
         input_spacing = np.linalg.norm(grid[:3, :3], axis=0)
         input_dims = {f"d{i}": [float(step * 1e-6), "m"] for i, step in enumerate(input_spacing)}
         matrix = world_to_view @ registration @ grid @ centre
@@ -170,12 +169,11 @@ def save_neuroglancer_view(folder, report, lm_grid, em_grid, em_shape):
                 "inputDimensions": input_dims, "outputDimensions": dimensions, "matrix": matrix[:3].tolist(),
             }},
             "shader": "#uicontrol invlerp contrast\nvoid main() { float v = contrast(); " + emit + " }",
-            "shaderControls": {"contrast": {"range": [window["start"], window["end"]]}},
+            "shaderControls": {"contrast": contrast}, "tab": tab,
         })
-    middle = np.array(em_shape) // 2
-    position = (world_to_view @ em_grid @ [*middle, 1])[:3]
-    state = {"dimensions": dimensions, "position": position.tolist(), "layers": layers,
-             "layout": "xy", "crossSectionScale": 0.8, "showAxisLines": False,
+    state = {"dimensions": dimensions, "position": [173.7998046875, 209.98983764648438, 30.46875],
+             "layers": layers, "selectedLayer": {"layer": "MitoTracker"},
+             "layout": "xy", "crossSectionScale": 0.6783149632703321, "projectionScale": 512, "showAxisLines": False,
              "showDefaultAnnotations": False, "title": "HeLa · FIB-SEM and MitoTracker"}
     write_view(folder, state)
 
@@ -213,7 +211,7 @@ def main():
         result = Path(tmp) / "result"
         result.mkdir()
         save_images(result, em, warped, em_transforms, report)
-        save_neuroglancer_view(result, report, lm_grid, em_grid, em.shape)
+        save_neuroglancer_view(result, report, lm_grid, em_grid)
         result.rename(args.output)
     print(f"{args.output} | held-out mean error: {report['held_out_mean_after_um']:.3f} µm")
 
